@@ -20,7 +20,7 @@ CURRENT_VERSION = "1.0.0"
 #   "version": "1.1.0",
 #   "url": "https://your-server.com/path/to/installer.exe"
 # }
-VERSION_INFO_URL = "https://gist.githubusercontent.com/lex-tra/56a5b8b19356d252489e27c6252945d8/raw/versions.json"
+VERSION_INFO_URL = "https://raw.githubusercontent.com/AlexBruhh/ITPSms/main/updates/versions.json"
 
 log = logging.getLogger(__name__)
 
