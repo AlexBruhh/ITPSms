@@ -88,3 +88,4 @@ Toate setările avansate se găsesc în fișierul `config/settings.ini`.
 - **`[COMPANY]`**
   - `nume_firma`, `locatie`: Detaliile firmei, folosite în SMS-uri. Pot fi modificate direct aici.
 # ITPSms
+# ITPSms
