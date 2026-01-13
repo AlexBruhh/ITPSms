@@ -1,6 +1,6 @@
 # Ghid pentru Activarea Trimiterii Reale de SMS-uri
 
-Acest document explică pașii necesari pentru a configura și utiliza aplicația ITP Reminder cu un modem USB GSM/LTE (ex: bazat pe SIM800C, SIM800L, etc.) pentru a trimite SMS-uri reale.
+Acest document explică pașii necesari pentru a configura și utiliza aplicația ITP SMS cu un modem USB GSM/LTE (ex: bazat pe SIM800C, SIM800L, etc.) pentru a trimite SMS-uri reale.
 
 ## Ce trebuie instalat pe modem?
 

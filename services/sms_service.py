@@ -1,8 +1,53 @@
 # Continutul pentru services/sms_service.py
 import logging
 import serial
+import serial.tools.list_ports
+from PySide6.QtCore import QObject, Signal
 from models.vehicle import Vehicle
 from services.config_service import config_service
+
+
+class ModemDetector(QObject):
+    """
+    Worker object that runs in a separate thread to detect a modem without freezing the UI.
+    """
+    finished = Signal(object)  # Emite un tuplu (port, baud_rate)
+
+    def run(self):
+        """Performs the modem detection and emits the result."""
+        details = find_modem_details()
+        self.finished.emit(details)
+
+
+def find_modem_details() -> tuple[str | None, int | None]:
+    """
+    Scaneaza porturile COM pentru a gasi un modem functional la 9600 baud.
+    Returneaza un tuplu (port, 9600) sau (None, None) daca nu se gaseste.
+    """
+    logging.info("Pornire scanare pentru detectarea modemului la 9600 baud...")
+    
+    ports = serial.tools.list_ports.comports()
+    if not ports:
+        logging.warning("Niciun port COM nu a fost gasit.")
+        return None, None
+
+    baud_rate_to_test = 9600
+
+    for port in ports:
+        logging.info(f"Testare port: {port.device} la {baud_rate_to_test} baud...")
+        try:
+            with serial.Serial(port.device, baud_rate_to_test, timeout=1, write_timeout=1) as ser:
+                ser.write(b"AT\r\n")
+                response = ser.read(10)
+                if b"OK" in response:
+                    logging.info(f"Modem detectat pe portul: {port.device} la {baud_rate_to_test} baud.")
+                    return port.device, baud_rate_to_test
+        except (OSError, serial.SerialException):
+            logging.debug(f"Portul {port.device} nu a raspuns la {baud_rate_to_test} baud.")
+            continue
+
+    logging.warning("Niciun modem nu a fost gasit la 9600 baud.")
+    return None, None
 
 
 def read_response(modem):

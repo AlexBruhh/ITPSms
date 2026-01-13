@@ -1,6 +1,6 @@
-# ITP Reminder
+# ITP SMS
 
-**ITP Reminder** este o aplicație desktop pentru Windows, concepută pentru a automatiza procesul de notificare a clienților cu privire la expirarea Inspecției Tehnice Periodice (ITP) a vehiculelor. Aplicația utilizează un modem GSM/LTE pentru a trimite memento-uri prin SMS și este formată dintr-o interfață de administrare și un serviciu de background care rulează automat.
+**ITP SMS** este o aplicație desktop pentru Windows, concepută pentru a automatiza procesul de notificare a clienților cu privire la expirarea Inspecției Tehnice Periodice (ITP) a vehiculelor. Aplicația utilizează un modem GSM/LTE pentru a trimite memento-uri prin SMS și este formată dintr-o interfață de administrare și un serviciu de background care rulează automat.
 
 ## Caracteristici
 

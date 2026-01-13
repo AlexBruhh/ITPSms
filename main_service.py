@@ -12,9 +12,9 @@ from services.scheduler_service import start_scheduler, stop_scheduler
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-class ITPReminderService(win32serviceutil.ServiceFramework):
-    _svc_name_ = "ITPReminderService"
-    _svc_display_name_ = "ITP Reminder Service"
+class ITPSMSService(win32serviceutil.ServiceFramework):
+    _svc_name_ = "ITPSMSService"
+    _svc_display_name_ = "ITP SMS Service"
     _svc_description_ = "Verifica zilnic baza de date si trimite memento-uri SMS pentru ITP-urile care expira."
 
     def __init__(self, args):
@@ -24,7 +24,7 @@ class ITPReminderService(win32serviceutil.ServiceFramework):
 
     def SvcStop(self):
         self.ReportServiceStatus(win32service.SERVICE_STOP_PENDING)
-        logging.info("Serviciul ITP Reminder se opreste.")
+        logging.info("Serviciul ITP SMS se opreste.")
         stop_scheduler()
         win32event.SetEvent(self.hWaitStop)
         self.ReportServiceStatus(win32service.SERVICE_STOPPED)
@@ -36,7 +36,7 @@ class ITPReminderService(win32serviceutil.ServiceFramework):
         self.main()
 
     def main(self):
-        logging.info("Serviciul ITP Reminder a pornit.")
+        logging.info("Serviciul ITP SMS a pornit.")
         start_scheduler()
         # Mentine serviciul activ
         while True:
@@ -44,7 +44,7 @@ class ITPReminderService(win32serviceutil.ServiceFramework):
             if rc == win32event.WAIT_OBJECT_0:
                 # Oprit
                 break
-        logging.info("Serviciul ITP Reminder s-a oprit.")
+        logging.info("Serviciul ITP SMS s-a oprit.")
 
 if __name__ == '__main__':
     if len(sys.argv) == 1:
@@ -61,4 +61,4 @@ if __name__ == '__main__':
             logging.info("Scheduler oprit.")
     else:
         # Codul pentru a rula ca serviciu Windows
-        win32serviceutil.HandleCommandLine(ITPReminderService)
+        win32serviceutil.HandleCommandLine(ITPSMSService)

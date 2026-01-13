@@ -1,6 +1,5 @@
 # Continutul pentru services/scheduler_service.py
 import logging
-import configparser
 from datetime import date
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
@@ -9,32 +8,16 @@ import pytz
 from models.vehicle import Vehicle
 from services.database_service import get_vehicles_for_notification, add_notification
 from services.sms_service import send_sms
+from services.config_service import config_service
 
 # Initializam scheduler-ul
 scheduler = BackgroundScheduler(timezone=pytz.utc)
 
-def read_config():
-    """Citește setările din fișierul de configurare."""
-    config = configparser.ConfigParser()
-    config.read('config/settings.ini')
-    
-    company_name = config.get('COMPANY', 'NUME_FIRMA', fallback='')
-    company_location = config.get('COMPANY', 'LOCATIE', fallback='')
-    
-    settings = {
-        'hour': config.getint('SCHEDULER', 'JOB_HOUR', fallback=9),
-        'minute': config.getint('SCHEDULER', 'JOB_MINUTE', fallback=0),
-        'reminder_days': [int(d.strip()) for d in config.get('SMS', 'REMINDER_DAYS_BEFORE', fallback='30,7,1').split(',')],
-        'company_name': company_name,
-        'company_location': company_location,
-        'message_template': config.get('MESSAGING', 'template', fallback='Mesaj standard.')
-    }
-    return settings
-
 def construct_reminder_message(vehicle: Vehicle) -> str:
     """Construieste mesajul SMS pentru un vehicul dat, folosind un sablon."""
-    config_settings = read_config()
-    template = config_settings['message_template']
+    template = config_service.get('MESSAGING', 'template', fallback='Mesaj standard.')
+    company_name = config_service.get('COMPANY', 'NUME_FIRMA', fallback='')
+    company_location = config_service.get('COMPANY', 'LOCATIE', fallback='')
     
     days_until_expiration = (vehicle.expiration_date - date.today()).days
     
@@ -44,8 +27,8 @@ def construct_reminder_message(vehicle: Vehicle) -> str:
         'nr_masina': vehicle.car_plate,
         'data_expirare': vehicle.expiration_date.strftime('%d-%m-%Y'),
         'zile_ramase': days_until_expiration,
-        'nume_firma': config_settings['company_name'],
-        'locatie': config_settings['company_location']
+        'nume_firma': company_name,
+        'locatie': company_location
     }
 
     # Formateaza mesajul
@@ -58,8 +41,8 @@ def daily_check_job():
     """
     logging.info("Ruleaza job-ul zilnic de verificare ITP...")
     
-    config_settings = read_config()
-    days_before_list = config_settings['reminder_days']
+    reminder_days_str = config_service.get('SMS', 'REMINDER_DAYS_BEFORE', fallback='30,7,1')
+    days_before_list = [int(d.strip()) for d in reminder_days_str.split(',')]
     
     for days_before in days_before_list:
         logging.info(f"Verificare pentru {days_before} zile inainte de expirare.")
@@ -97,7 +80,8 @@ def daily_check_job():
 
 def start_scheduler():
     """Pornește scheduler-ul cu job-ul zilnic."""
-    config = read_config()
+    hour = config_service.getint('SCHEDULER', 'JOB_HOUR', fallback=9)
+    minute = config_service.getint('SCHEDULER', 'JOB_MINUTE', fallback=0)
     
     # Opreste job-ul vechi daca exista, pentru a evita duplicatele la repornire
     if scheduler.get_job('daily_check'):
@@ -106,7 +90,7 @@ def start_scheduler():
     # Adauga job-ul cu setarile din fisier
     scheduler.add_job(
         daily_check_job,
-        trigger=CronTrigger(hour=config['hour'], minute=config['minute'], timezone=pytz.utc),
+        trigger=CronTrigger(hour=hour, minute=minute, timezone=pytz.utc),
         id='daily_check',
         name='Verificare zilnica ITP',
         replace_existing=True
@@ -114,7 +98,7 @@ def start_scheduler():
     
     if not scheduler.running:
         scheduler.start()
-        logging.info(f"Scheduler pornit. Job-ul va rula zilnic la ora {config['hour']}:{config['minute']:02d} UTC.")
+        logging.info(f"Scheduler pornit. Job-ul va rula zilnic la ora {hour}:{minute:02d} UTC.")
 
 def stop_scheduler():
     """Oprește scheduler-ul."""

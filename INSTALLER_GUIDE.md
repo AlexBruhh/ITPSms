@@ -1,6 +1,6 @@
 # Ghid pentru Crearea Installer-ului (Windows)
 
-Acest ghid detaliază pașii necesari pentru a crea un installer profesionist (`.exe`) pentru aplicația ITP Reminder, care să includă executabilul Python, dependențele și driverele pentru modem.
+Acest ghid detaliază pașii necesari pentru a crea un installer profesionist (`.exe`) pentru aplicația ITP SMS, care să includă executabilul Python, dependențele și driverele pentru modem.
 
 ---
 
@@ -15,19 +15,19 @@ pip install pyinstaller
 ```
 
 **b. Pregătirea unei pictograme (Opțional, dar recomandat)**
-Pentru un aspect profesional, creați sau descărcați o imagine care va servi drept pictogramă a aplicației (de exemplu, `icon.ico`). Salvați acest fișier `.ico` în directorul rădăcină al proiectului (același director unde se află `main_ui.py`).
+Pentru un aspect profesional, creați sau descărcați o imagine care va servi drept pictogramă a aplicației (de exemplu, `favicon.ico`). Salvați acest fișier `.ico` în directorul rădăcină al proiectului (același director unde se află `main_ui.py`).
 
 **c. Rularea PyInstaller**
 Navigați în directorul rădăcină al proiectului în consolă și rulați următoarea comandă:
 ```bash
-pyinstaller --name "ITPReminder" --windowed --onefile --icon="icon.ico" main_ui.py
+pyinstaller --name "ITPSMS" --windowed --onefile --icon="favicon.ico" main_ui.py
 ```
-*   `--name "ITPReminder"`: Definește numele fișierului executabil rezultat (de ex. `ITPReminder.exe`).
+*   `--name "ITPSMS"`: Definește numele fișierului executabil rezultat (de ex. `ITPSMS.exe`).
 *   `--windowed`: Asigură că aplicația rulează fără o fereastră de consolă neagră în fundal.
 *   `--onefile`: Împachetează toate componentele într-un singur fișier `.exe`, simplificând distribuția.
-*   `--icon="icon.ico"`: Atribuie fișierul `icon.ico` ca pictogramă pentru executabil.
+*   `--icon="favicon.ico"`: Atribuie fișierul `favicon.ico` ca pictogramă pentru executabil.
 
-După finalizarea procesului (care poate dura câteva minute), veți găsi executabilul (`ITPReminder.exe`) în directorul `dist` din rădăcina proiectului.
+După finalizarea procesului (care poate dura câteva minute), veți găsi executabilul (`ITPSMS.exe`) în directorul `dist` din rădăcina proiectului.
 
 ---
 
@@ -40,7 +40,7 @@ Descărcați și instalați Inno Setup de pe site-ul oficial: [https://jrsoftwar
 
 **b. Colectarea fișierelor pentru Installer**
 Creați un director separat (de exemplu, `InstallerSource`) pe hard disk și copiați în el următoarele fișiere și directoare:
-1.  **Executabilul aplicației:** Copiați `ITPReminder.exe` din directorul `dist`.
+1.  **Executabilul aplicației:** Copiați `ITPSMS.exe` din directorul `dist`.
 2.  **Driverele pentru Modem:** Descărcați de pe internet executabilele de instalare ale driverelor pentru modemurile GSM comune (de exemplu, `CH340_driver.exe`, `CP2102_driver.exe`). Acestea ar trebui să fie fișiere `.exe` direct instalabile. Puneți-le în directorul `InstallerSource`.
 3.  **Fișierul `config/settings.ini`:** O copie a fișierului de configurare inițial (pentru a asigura că există la prima instalare). Puteți decide dacă doriți să distribuiți și directorul `database` cu o bază de date pre-populată sau să lăsați aplicația să creeze una nouă.
 4.  (Opțional) Alte documente relevante: `README.md`, `INSTRUCTIUNI_MODEM.md`.
@@ -52,40 +52,40 @@ Creați un director separat (de exemplu, `InstallerSource`) pe hard disk și cop
 4.  Copiați și lipiți textul de mai jos în editorul de script. **Este crucial să ajustați căile (`Source: "..."`)** pentru a reflecta locația reală a fișierelor dumneavoastră din directorul `InstallerSource`.
 
 ```pascal
-; Script pentru Inno Setup - ITP Reminder
+; Script pentru Inno Setup - ITP SMS
 
 [Setup]
 ; Informatii generale despre aplicatie
-AppName=ITP Reminder
+AppName=ITP SMS
 AppVersion=1.0.0
-AppPublisher=ITP Reminder
-AppPublisherURL=https://github.com/yourusername/ITPReminder ; Actualizeaza cu URL-ul tau
-AppSupportURL=https://github.com/yourusername/ITPReminder ; Actualizeaza cu URL-ul tau
-AppUpdatesURL=https://github.com/yourusername/ITPReminder ; Actualizeaza cu URL-ul tau
-DefaultDirName={autopf}\ITP Reminder ; Directorul implicit de instalare (Program Files)
-DefaultGroupName=ITP Reminder ; Numele grupului din meniul Start
-OutputBaseFilename=ITPReminder-Setup ; Numele fisierului installer generat
+AppPublisher=ITP SMS
+AppPublisherURL=https://github.com/yourusername/ITPSMS ; Actualizeaza cu URL-ul tau
+AppSupportURL=https://github.com/yourusername/ITPSMS ; Actualizeaza cu URL-ul tau
+AppUpdatesURL=https://github.com/yourusername/ITPSMS ; Actualizeaza cu URL-ul tau
+DefaultDirName={autopf}\ITP SMS ; Directorul implicit de instalare (Program Files)
+DefaultGroupName=ITP SMS ; Numele grupului din meniul Start
+OutputBaseFilename=ITPSMS-Setup ; Numele fisierului installer generat
 Compression=lzma ; Metoda de compresie (eficienta)
 SolidCompression=yes ; Compresie solida
 WizardStyle=modern ; Stilul vizual al installer-ului
-SetupIconFile="C:\Calea\Catre\InstallerSource\icon.ico" ; Iconita pentru installer (optional)
+SetupIconFile="C:\Calea\Catre\InstallerSource\favicon.ico" ; Iconita pentru installer (optional)
 PrivilegesRequired=admin ; Necesita drepturi de administrator pentru instalare (pentru drivere)
 
 [Files]
 ; ---- Fisierul Executabil al Aplicatiei ----
-Source: "C:\Calea\Catre\InstallerSource\ITPReminder.exe"; DestDir: "{app}"
+Source: "C:\Calea\Catre\InstallerSource\ITPSMS.exe"; DestDir: "{app}"
 
 ; ---- Fisiere de Configurare si Baza de Date ----
 ; Copiaza directorul config/ cu setarile initiale
-Source: "C:\Calea\Catre\ITPReminder\config\*"; DestDir: "{app}\config"; Flags: recursesubdirs createallsubdirs
+Source: "C:\Calea\Catre\ITPSMS\config\*"; DestDir: "{app}\config"; Flags: recursesubdirs createallsubdirs
 ; Creeaza directorul 'database' gol (aplicatia va crea itp_reminder.db)
 Source: "Calea\Catre\Un\Fisier\Gol.txt"; DestDir: "{app}\database"; DestName: "itp_reminder.db"; Flags: createemptyfile
 ; *Alternativa:* Daca vrei sa distribui o baza de date pre-populata:
-; Source: "C:\Calea\Catre\ITPReminder\database\itp_reminder.db"; DestDir: "{app}\database"
+; Source: "C:\Calea\Catre\ITPSMS\database\itp_reminder.db"; DestDir: "{app}\database"
 
 ; ---- Documentatie (Optional) ----
-Source: "C:\Calea\Catre\ITPReminder\README.md"; DestDir: "{app}"
-Source: "C:\Calea\Catre\ITPReminder\INSTRUCTIUNI_MODEM.md"; DestDir: "{app}"
+Source: "C:\Calea\Catre\ITPSMS\README.md"; DestDir: "{app}"
+Source: "C:\Calea\Catre\ITPSMS\INSTRUCTIUNI_MODEM.md"; DestDir: "{app}"
 
 ; ---- Drivere pentru Modem (executabile de instalare) ----
 ; Acestea vor fi copiate in directorul temporar si rulate la finalul instalarii
@@ -94,11 +94,11 @@ Source: "Calea\Catre\InstallerSource\CP2102_driver.exe"; DestDir: "{tmp}"; Flags
 
 [Icons]
 ; Creeaza scurtaturi in meniul Start
-Name: "{group}\ITP Reminder"; Filename: "{app}\ITPReminder.exe"
-Name: "{group}\Dezinstalare ITP Reminder"; Filename: "{uninstallexe}"
+Name: "{group}\ITP SMS"; Filename: "{app}\ITPSMS.exe"
+Name: "{group}\Dezinstalare ITP SMS"; Filename: "{uninstallexe}"
 
 ; Ofera optiunea de a crea o pictograma pe desktop
-Name: "{autodesktop}\ITP Reminder"; Filename: "{app}\ITPReminder.exe"; Tasks: desktopicon
+Name: "{autodesktop}\ITP SMS"; Filename: "{app}\ITPSMS.exe"; Tasks: desktopicon
 
 [Tasks]
 ; Definiția sarcinii "desktopicon"
@@ -113,24 +113,24 @@ Filename: "{tmp}\CP2102_driver.exe"; Description: "Instaleaza driver-ul pentru m
 
 ; ---- Lansarea aplicatiei dupa instalare (optional) ----
 ; Comanda ruleaza la finalul instalarii, daca utilizatorul a bifat optiunea.
-Filename: "{app}\ITPReminder.exe"; Description: "{cm:LaunchProgram,ITP Reminder}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ITPSMS.exe"; Description: "{cm:LaunchProgram,ITP SMS}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
-; Opreste serviciul Windows ITP Reminder la dezinstalare, inainte de a sterge fisierele
+; Opreste serviciul Windows ITP SMS la dezinstalare, inainte de a sterge fisierele
 ; (Daca ati ales sa implementati serviciul Windows in main_service.py)
-Filename: "net"; Parameters: "stop ITPReminderService"; Flags: runhidden shellexec waituntilterminated
-Filename: "sc"; Parameters: "delete ITPReminderService"; Flags: runhidden shellexec waituntilterminated
+Filename: "net"; Parameters: "stop ITPSMSService"; Flags: runhidden shellexec waituntilterminated
+Filename: "sc"; Parameters: "delete ITPSMSService"; Flags: runhidden shellexec waituntilterminated
 
 ```
 *Notă despre `createemptyfile`*: Inno Setup nu suportă crearea de directoare goale direct cu `Flags: createallsubdirs`. Pentru a crea un director `database` gol, cea mai simplă metodă este să incluzi un fișier gol (`Fisier\Gol.txt` care nu există, dar se creează la destinație ca `itp_reminder.db` gol) și să-i dai `createemptyfile`.
 
 **d. Compilarea Installer-ului**
-1.  Salvați scriptul Inno Setup (de exemplu, sub numele `ITPReminder_setup.iss`) în directorul `InstallerSource`.
+1.  Salvați scriptul Inno Setup (de exemplu, sub numele `ITPSMS_setup.iss`) în directorul `InstallerSource`.
 2.  În Inno Setup Compiler, deschideți acest fișier `.iss`.
 3.  Apăsați butonul **"Compile"** (sau `Build > Compile`).
-4.  Inno Setup va crea fișierul **`ITPReminder-Setup.exe`** în directorul de ieșire specificat.
+4.  Inno Setup va crea fișierul **`ITPSMS-Setup.exe`** în directorul de ieșire specificat.
 
-Acest `ITPReminder-Setup.exe` este installer-ul dumneavoastră final, un fișier unic care instalează aplicația, driverele și creează scurtături, oferind o experiență profesională utilizatorului.
+Acest `ITPSMS-Setup.exe` este installer-ul dumneavoastră final, un fișier unic care instalează aplicația, driverele și creează scurtături, oferind o experiență profesională utilizatorului.
 
 ---
 
@@ -145,7 +145,7 @@ Pentru a face acest lucru, trebuie să modificați secțiunea `[Files]` din scri
 ```pascal
 [Files]
 ; ---- Fișierele aplicației care VOR fi suprascrise la update ----
-Source: "C:\Calea\Catre\InstallerSource\ITPReminder.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "C:\Calea\Catre\InstallerSource\ITPSMS.exe"; DestDir: "{app}"; Flags: ignoreversion
 ; Adăugați aici toate celelalte fișiere ale aplicației care trebuie actualizate.
 ; Flag-ul 'ignoreversion' forțează suprascrierea chiar dacă versiunile par identice.
 
@@ -153,13 +153,13 @@ Source: "C:\Calea\Catre\InstallerSource\ITPReminder.exe"; DestDir: "{app}"; Flag
 
 ; Inno Setup va copia settings.ini DOAR la prima instalare.
 ; La update-uri, dacă fișierul deja există, acesta va fi păstrat.
-Source: "C:\Calea\Catre\ITPReminder\config\settings.ini"; DestDir: "{app}\config"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "C:\Calea\Catre\ITPSMS\config\settings.ini"; DestDir: "{app}\config"; Flags: onlyifdoesntexist uninsneveruninstall
 
 ; La fel și pentru baza de date. Se va crea doar la prima instalare.
 ; Dacă se dorește distribuirea unei baze de date goale inițial:
 Source: "Cale\Catre\Un\Fisier\Gol.txt"; DestDir: "{app}\database"; DestName: "itp_reminder.db"; Flags: createemptyfile onlyifdoesntexist uninsneveruninstall
 ; Dacă se distribuie o bază de date pre-populată:
-; Source: "C:\Calea\Catre\ITPReminder\database\itp_reminder.db"; DestDir: "{app}\database"; Flags: onlyifdoesntexist uninsneveruninstall
+; Source: "C:\Calea\Catre\ITPSMS\database\itp_reminder.db"; DestDir: "{app}\database"; Flags: onlyifdoesntexist uninsneveruninstall
 ```
 
 **Explicația Flag-urilor de Protecție:**

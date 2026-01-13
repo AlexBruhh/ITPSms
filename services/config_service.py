@@ -9,20 +9,27 @@ class ConfigService:
         if not cls._instance:
             cls._instance = super(ConfigService, cls).__new__(cls, *args, **kwargs)
             cls._instance.config = configparser.ConfigParser()
-            cls._instance.config_file = 'config/settings.ini'
+            
+            # Determine the absolute path to the config file
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            project_root = os.path.dirname(script_dir)
+            cls._instance.config_file = os.path.join(project_root, 'config', 'settings.ini')
+
             cls._instance.load_config()
         return cls._instance
 
     def load_config(self):
         if not os.path.exists(self.config_file):
             self._create_default_config()
-        self.config.read(self.config_file)
+        self.config.read(self.config_file, encoding='utf-8')
 
     def _create_default_config(self):
-        if not os.path.exists('config'):
-            os.makedirs('config')
+        config_dir = os.path.dirname(self.config_file)
+        if not os.path.exists(config_dir):
+            os.makedirs(config_dir)
+        
         config = configparser.ConfigParser()
-        config['DEFAULT'] = {'DB_PATH': 'database/itp_reminder.db'}
+        config['DEFAULT'] = {'DB_PATH': os.path.join(os.path.dirname(config_dir), 'database', 'itp_reminder.db')}
         config['SCHEDULER'] = {'JOB_HOUR': '9', 'JOB_MINUTE': '0'}
         config['SMS'] = {
             'REMINDER_DAYS_BEFORE': '30,7,1',
@@ -35,7 +42,7 @@ class ConfigService:
             'template': 'Buna ziua, {nume_client}. ITP-ul pentru masina cu numarul {nr_masina} expira in {zile_ramase} zile. Va asteptam la {nume_firma} {locatie}.'
         }
         config['GITHUB'] = {'TOKEN': ''}
-        with open(self.config_file, 'w') as f:
+        with open(self.config_file, 'w', encoding='utf-8') as f:
             config.write(f)
         self.config = config
 

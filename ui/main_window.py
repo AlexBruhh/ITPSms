@@ -22,7 +22,8 @@ from PySide6.QtWidgets import (
 
 import services.database_service as db_service
 import services.scheduler_service as scheduler_service
-from services.sms_service import send_sms
+from services.config_service import config_service
+from services.sms_service import ModemDetector, send_sms
 from ui.dialogs.company_details_dialog import (
     check_and_prompt_for_company_details,
 )
@@ -30,6 +31,7 @@ from ui.dialogs.settings_dialog import SettingsDialog
 from ui.dialogs.vehicle_dialog import QuickUpdateDateDialog, VehicleDialog
 from ui.vehicle_table_model import VehicleTableModel
 from services.update_service import UpdateChecker, UpdateDownloader
+from PySide6.QtCore import QThread
 
 # Configurare logging
 logging.basicConfig(
@@ -40,7 +42,7 @@ logging.basicConfig(
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("ITP Reminder - Panou de Administrare")
+        self.setWindowTitle("ITP SMS - Panou de Administrare")
         self.setGeometry(100, 100, 1200, 700)
         main_layout = QVBoxLayout()
         central_widget = QWidget()
@@ -50,6 +52,49 @@ class MainWindow(QMainWindow):
         self._setup_table(main_layout)
         self.load_data()
         self._check_for_updates()
+        self._run_initial_setup_checks()
+
+    def _run_initial_setup_checks(self):
+        """Verifica la pornire daca sunt necesare configurari initiale, cum ar fi detectia modemului."""
+        port = config_service.get("SMS", "COM_PORT", fallback=None)
+        if not port:
+            self._start_startup_modem_detection()
+
+    def _start_startup_modem_detection(self):
+        """Porneste detectia modemului in fundal si afiseaza un ecran de asteptare."""
+        logging.info("Configuratie COM negasita. Pornire auto-detectie modem in fundal...")
+        
+        self.loading_dialog = QMessageBox(self)
+        self.loading_dialog.setWindowTitle("Vă rugăm așteptați")
+        self.loading_dialog.setText("Se caută automat un modem GSM...\nAcest proces poate dura câteva momente și se execută doar la prima pornire.")
+        self.loading_dialog.setStandardButtons(QMessageBox.StandardButton.NoButton)
+        self.loading_dialog.show()
+
+        self.startup_thread = QThread()
+        self.startup_detector = ModemDetector()
+        self.startup_detector.moveToThread(self.startup_thread)
+
+        self.startup_thread.started.connect(self.startup_detector.run)
+        self.startup_detector.finished.connect(self._on_startup_detection_complete)
+        self.startup_thread.finished.connect(self.startup_thread.deleteLater)
+        
+        self.startup_thread.start()
+
+    def _on_startup_detection_complete(self, details):
+        """Salveaza automat setarile modemului si anunta utilizatorul."""
+        self.loading_dialog.hide()
+        port, baud = details
+        if port and baud:
+            logging.info(f"Modem gasit la pornire pe {port} la {baud} baud. Se salveaza configuratia.")
+            config_service.set("SMS", "COM_PORT", port)
+            config_service.set("SMS", "BAUD_RATE", str(baud))
+            config_service.save()
+            QMessageBox.information(self, "Configurare Automată", f"Modemul a fost detectat și configurat automat pe portul {port}.")
+        else:
+            logging.info("Niciun modem nu a fost auto-detectat la pornire.")
+            QMessageBox.warning(self, "Configurare Automată", "Nu s-a găsit niciun modem. Vă rugăm să îl configurați manual din Setări.")
+        
+        self.startup_thread.quit()
 
     def _check_for_updates(self):
         """Initializes and starts the update checking process."""
@@ -101,6 +146,13 @@ class MainWindow(QMainWindow):
         )
         manual_sms_button.clicked.connect(self.send_manual_sms_action)
 
+        run_check_button = QPushButton(" Ruleaza Verificarea Zilnica")
+        run_check_button.setIcon(
+            self.style().standardIcon(QStyle.StandardPixmap.SP_DialogApplyButton)
+        )
+        run_check_button.clicked.connect(self.run_daily_check_manually)
+
+
         self.search_input = QLineEdit()
         self.search_input.setPlaceholderText("Cauta...")
         self.search_input.textChanged.connect(self.filter_data)
@@ -111,6 +163,7 @@ class MainWindow(QMainWindow):
         controls_layout.addStretch()
         controls_layout.addWidget(settings_button)
         controls_layout.addWidget(manual_sms_button)
+        controls_layout.addWidget(run_check_button)
         controls_layout.addStretch(2)
         controls_layout.addWidget(QLabel("Cauta:"))
         controls_layout.addWidget(self.search_input)
@@ -133,6 +186,25 @@ class MainWindow(QMainWindow):
         self.table_view.setColumnHidden(0, True)
         self.table_view.doubleClicked.connect(self._handle_double_click)
         layout.addWidget(self.table_view)
+
+    def run_daily_check_manually(self):
+        msg_box = QMessageBox(self)
+        msg_box.setWindowTitle("Confirmare")
+        msg_box.setText("Sunteți sigur că doriți să rulați verificarea zilnică acum?\nRezultatele vor fi afișate în consolă/log.")
+        msg_box.setIcon(QMessageBox.Icon.Question)
+        yes_button = msg_box.addButton("Da", QMessageBox.ButtonRole.YesRole)
+        msg_box.addButton("Nu", QMessageBox.ButtonRole.NoRole)
+        msg_box.exec()
+
+        if msg_box.clickedButton() == yes_button:
+            logging.info("Pornire manuala a job-ului de verificare zilnica...")
+            try:
+                scheduler_service.daily_check_job()
+                logging.info("Job-ul de verificare zilnica a fost finalizat.")
+                QMessageBox.information(self, "Finalizat", "Verificarea a fost finalizată. Verificați consola pentru detalii.")
+            except Exception as e:
+                logging.error(f"Eroare la rularea manuala a job-ului: {e}")
+                QMessageBox.critical(self, "Eroare", f"A apărut o eroare: {e}")
 
     def open_settings(self):
         dialog = SettingsDialog(self)
