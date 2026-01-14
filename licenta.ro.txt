@@ -1,0 +1,60 @@
+ACORD DE LICENȚĂ PENTRU UTILIZATORUL FINAL (EULA) - Versiune Extinsă
+PENTRU APLICAȚIA "ITPSMS"
+
+Data intrării în vigoare: 14 ianuarie 2026
+
+Vă rugăm să citiți cu atenție acest Acord de Licență pentru Utilizatorul Final ("EULA") înainte de a instala sau utiliza aplicația "ITPSMS".
+
+Acest EULA reprezintă un acord legal obligatoriu între dumneavoastră și ENTER DIGITAL SRL. Prin instalarea, copierea sau utilizarea Software-ului, confirmați că acceptați necondiționat termenii acestui acord. Dacă nu sunteți de acord, nu instalați și nu utilizați Software-ul.
+
+1. DEFINIȚII
+- "Licențiator": ENTER DIGITAL SRL, o companie înregistrată în România.
+- "Licențiat": Dumneavoastră, utilizatorul final al Software-ului.
+- "Software": Aplicația "ITPSMS", inclusiv toate fișierele, datele, documentația și actualizările ulterioare furnizate de Licențiator.
+- "Dispozitiv": Orice computer sau dispozitiv mobil care îndeplinește cerințele minime de sistem pentru a rula Software-ul.
+
+2. ACORDAREA LICENȚEI
+Licențiatorul vă acordă o licență revocabilă, personală, neexclusivă și netransferabilă pentru a descărca, instala și utiliza o singură copie a Software-ului pe un singur Dispozitiv pe care îl dețineți sau controlați, exclusiv pentru scopurile dumneavoastră personale sau interne de afaceri, în strictă conformitate cu termenii acestui EULA.
+
+3. RESTRICȚII DE UTILIZARE
+Licențiatul se angajează să nu efectueze și să nu permită terților să efectueze următoarele acțiuni:
+a) Copia, cu excepția unei singure copii de arhivă sau de rezervă.
+b) Modifica, adapta, traduce, crea lucrări derivate, vinde, închiria, împrumuta sau distribui Software-ul.
+c) Decompila, dezasambla, face inginerie inversă sau încerca în orice alt mod să obțină acces la codul sursă.
+d) Elimina sau modifica orice notificare privind drepturile de proprietate ale Licențiatorului.
+e) Utiliza Software-ul în orice mod ilegal, fraudulos sau în scopuri care contravin legilor în vigoare.
+f) Publica orice test de performanță sau benchmark legat de Software fără consimțământul prealabil scris al Licențiatorului.
+
+4. DREPTURI DE PROPRIETATE INTELECTUALĂ
+Software-ul și toate drepturile, inclusiv, dar fără a se limita la, drepturile de autor, brevetele, secretele comerciale și mărcile comerciale, sunt și vor rămâne proprietatea exclusivă a ENTER DIGITAL SRL.
+
+5. ACTUALIZĂRI ȘI MENTENANȚĂ
+Licențiatorul poate, din când în când, să furnizeze actualizări, upgrade-uri sau alte modificări ale Software-ului ("Actualizări"). Licențiatorul nu are nicio obligație de a furniza Actualizări sau suport tehnic. Orice Actualizare furnizată va fi considerată parte a Software-ului și va fi supusă termenilor acestui EULA.
+
+6. CONFIDENȚIALITATE ȘI DATE
+Prin utilizarea Software-ului, sunteți de acord că Licențiatorul poate colecta și utiliza date tehnice și informații de utilizare anonime (de exemplu, frecvența utilizării funcțiilor, rapoarte de eroare) pentru a îmbunătăți produsul și pentru a oferi servicii conexe. Aceste date nu vă vor identifica personal. Pentru mai multe detalii, vă rugăm să consultați Politica de Confidențialitate a aplicației.
+
+7. ÎNCETAREA ACORDULUI
+Acest EULA este în vigoare până la încetarea sa. Drepturile dumneavoastră vor înceta automat, fără notificare, în cazul nerespectării oricărui termen. La încetare, trebuie să distrugeți toate copiile Software-ului.
+
+8. EXONERAREA DE GARANȚII
+Software-ul este furnizat "CA ATARE" și "CU TOATE DEFECTELE", fără nicio garanție. Licențiatorul exclude orice garanție, fie ea expresă, implicită sau legală, incluzând garanțiile de vandabilitate și potrivire pentru un anumit scop.
+
+9. LIMITAREA RĂSPUNDERII
+În măsura maximă permisă de legea aplicabilă, în nicio situație Licențiatorul nu va fi răspunzător pentru orice daune indirecte, speciale sau consecutive care decurg din utilizarea Software-ului. Răspunderea totală a Licențiatorului nu va depăși suma plătită de dumneavoastră pentru Software (dacă este cazul).
+
+10. DIVIZIBILITATE
+Dacă o prevedere a acestui EULA este considerată inaplicabilă sau invalidă, acea prevedere va fi modificată și interpretată pentru a îndeplini obiectivele sale în cea mai mare măsură posibilă, iar restul prevederilor vor rămâne în vigoare.
+
+11. ACORD INTEGRAL
+Acest EULA constituie întregul acord între dumneavoastră și ENTER DIGITAL SRL referitor la Software și înlocuiește toate comunicările anterioare sau contemporane.
+
+12. LEGEA APLICABILĂ
+Acest EULA va fi guvernat de legile din România, fără a se ține cont de conflictele de legi.
+
+13. INFORMAȚII DE CONTACT
+Pentru orice întrebări legate de acest EULA, vă rugăm să contactați:
+ENTER DIGITAL SRL
+Bogata de Sus, str. eroilor, nr.116
+office@enter-digital.ro
+https://www.enter-digital.ro

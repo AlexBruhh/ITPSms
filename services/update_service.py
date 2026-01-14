@@ -13,14 +13,9 @@ from PySide6.QtWidgets import QMessageBox, QProgressDialog, QApplication
 # It's important that this version is updated with each new release.
 CURRENT_VERSION = "1.0.0"
 
-# TODO: Replace this URL with your own URL to the version info file.
-# This should be a raw content URL, for example from a public GitHub repository or another server.
-# The JSON file should look like this:
-# {
-#   "version": "1.1.0",
-#   "url": "https://your-server.com/path/to/installer.exe"
-# }
-VERSION_INFO_URL = "https://raw.githubusercontent.com/AlexBruhh/ITPSms/main/updates/versions.json"
+# URL for the GitHub API to get the latest release information.
+# This should point to your public repository.
+GITHUB_API_LATEST_RELEASE_URL = "https://api.github.com/repos/AlexBruhh/ITPSms/releases/latest"
 
 log = logging.getLogger(__name__)
 
@@ -43,12 +38,19 @@ class UpdateChecker(QObject):
     def run(self):
         """The function that runs in the background thread."""
         try:
-            log.info(f"Checking for updates from {VERSION_INFO_URL}...")
-            response = requests.get(VERSION_INFO_URL, timeout=10)
+            log.info(f"Checking for updates from {GITHUB_API_LATEST_RELEASE_URL}...")
+            response = requests.get(GITHUB_API_LATEST_RELEASE_URL, timeout=10)
             response.raise_for_status()
             data = response.json()
-            latest_version_str = data["version"]
-            download_url = data["url"]
+            
+            # The version is expected to be in the tag_name (e.g., "v1.1.0" or "1.1.0")
+            latest_version_str = data["tag_name"].lstrip('v')
+            
+            # Find the download URL from the assets
+            if not data["assets"]:
+                log.error("Latest release has no assets.")
+                return
+            download_url = data["assets"][0]["browser_download_url"]
 
             current_version = parse_version(CURRENT_VERSION)
             latest_version = parse_version(latest_version_str)
@@ -63,8 +65,8 @@ class UpdateChecker(QObject):
 
         except requests.exceptions.RequestException as e:
             log.error(f"Could not check for updates: {e}")
-        except (ValueError, KeyError) as e:
-            log.error(f"Invalid version file format: {e}")
+        except (ValueError, KeyError, IndexError) as e:
+            log.error(f"Invalid release format from GitHub API: {e}")
 
 
 class UpdateDownloader(QObject):

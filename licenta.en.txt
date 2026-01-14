@@ -1,0 +1,60 @@
+END-USER LICENSE AGREEMENT (EULA) - Extended Version
+FOR "ITPSMS" APPLICATION
+
+Effective Date: January 14, 2026
+
+Please read this End-User License Agreement ("EULA") carefully before installing or using the "ITPSMS" application.
+
+This EULA is a legally binding agreement between you and ENTER DIGITAL SRL. By installing, copying, or otherwise using the Software, you unconditionally agree to be bound by the terms of this agreement. If you do not agree, do not install or use the Software.
+
+1. DEFINITIONS
+- "Licensor": ENTER DIGITAL SRL, a company registered in Romania.
+- "Licensee": You, the end-user of the Software.
+- "Software": The "ITPSMS" application, including all its files, data, documentation, and any subsequent updates provided by the Licensor.
+- "Device": Any computer or mobile device that meets the minimum system requirements to run the Software.
+
+2. LICENSE GRANT
+The Licensor grants you a revocable, personal, non-exclusive, non-transferable license to download, install, and use one copy of the Software on a single Device owned or controlled by you, strictly for your personal or internal business purposes in accordance with the terms of this EULA.
+
+3. USAGE RESTRICTIONS
+The Licensee agrees not to, and will not permit others to:
+a) Copy the Software, except for a single archival or backup copy.
+b) Modify, adapt, translate, create derivative works from, sell, rent, lease, or distribute the Software.
+c) Decompile, disassemble, reverse engineer, or otherwise attempt to derive the source code.
+d) Remove or alter any proprietary notices or labels on the Software.
+e) Use the Software for any fraudulent, illegal, or unlawful purpose.
+f) Publish any performance or benchmark tests relating to the Software without the prior written consent of the Licensor.
+
+4. INTELLECTUAL PROPERTY RIGHTS
+The Software and all rights, including but not limited to copyrights, patents, trade secrets, and trademarks, are and shall remain the exclusive property of ENTER DIGITAL SRL.
+
+5. UPDATES AND MAINTENANCE
+The Licensor may, from time to time, provide enhancements, upgrades, or other modifications to the Software ("Updates"). The Licensor has no obligation to provide any Updates or technical support. Any Updates provided will be considered part of the Software and subject to the terms of this EULA.
+
+6. PRIVACY AND DATA
+By using the Software, you agree that the Licensor may collect and use anonymous technical data and usage information (e.g., frequency of feature use, error reports) to improve the product and provide related services. This data will not personally identify you. For more details, please consult the application's Privacy Policy.
+
+7. TERMINATION
+This EULA is effective until terminated. Your rights will terminate automatically, without notice, upon any failure to comply with its terms. Upon termination, you must destroy all copies of the Software.
+
+8. DISCLAIMER OF WARRANTIES
+The Software is provided "AS IS" and "WITH ALL FAULTS," without any warranty. The Licensor disclaims all warranties, whether express, implied, or statutory, including warranties of merchantability and fitness for a particular purpose.
+
+9. LIMITATION OF LIABILITY
+To the maximum extent permitted by applicable law, in no event shall the Licensor be liable for any indirect, special, or consequential damages arising from the use of the Software. The Licensor's total liability shall not exceed the amount you paid for the Software (if any).
+
+10. SEVERABILITY
+If any provision of this EULA is held to be unenforceable or invalid, that provision will be changed and interpreted to accomplish its objectives to the greatest extent possible, and the remaining provisions will continue in full force and effect.
+
+11. ENTIRE AGREEMENT
+This EULA constitutes the entire agreement between you and ENTER DIGITAL SRL regarding the Software and supersedes all prior or contemporaneous communications.
+
+12. GOVERNING LAW
+This EULA shall be governed by the laws of Romania, without regard to its conflict of law principles.
+
+13. CONTACT INFORMATION
+For any questions about this EULA, please contact:
+ENTER DIGITAL SRL
+Bogata de Sus, str. eroilor, nr.116
+office@enter-digital.ro
+https://www.enter-digital.ro

@@ -54,6 +54,7 @@ def initialize_database():
             sent_date DATE NOT NULL,
             status TEXT NOT NULL,
             expiration_year INTEGER NOT NULL,
+            retry_count INTEGER NOT NULL DEFAULT 0,
             FOREIGN KEY (vehicle_id) REFERENCES vehicles(id) ON DELETE CASCADE
         )
     """)
@@ -143,7 +144,8 @@ def search_vehicles(query: str) -> List[Vehicle]:
 
 def get_vehicles_for_notification(days_before: int) -> List[Vehicle]:
     """
-    Returnează vehiculele care necesită notificare pentru un anumit prag.
+    Returnează vehiculele care necesită notificare pentru un anumit prag,
+    incluzand si cele care au eroare la trimitere si trebuie reincercat.
     """
     today = datetime.now(pytz.utc).date()
     target_date = today + timedelta(days=days_before)
@@ -154,28 +156,24 @@ def get_vehicles_for_notification(days_before: int) -> List[Vehicle]:
     cursor = conn.execute(
         """
         SELECT v.* FROM vehicles v
+        LEFT JOIN notifications n ON v.id = n.vehicle_id AND n.notification_type = ? AND n.expiration_year = ?
         WHERE v.expiration_date = ?
-        AND NOT EXISTS (
-            SELECT 1 FROM notifications n
-            WHERE n.vehicle_id = v.id
-            AND n.notification_type = ?
-            AND n.expiration_year = ?
-        )
-        """, (target_date, notification_type, expiration_year)
+          AND (n.id IS NULL OR (n.status = 'EROARE' AND n.retry_count < 5))
+        """, (notification_type, expiration_year, target_date)
     )
     rows = cursor.fetchall()
     conn.close()
     return [_row_to_vehicle(row) for row in rows]
 
-def add_notification(vehicle_id: int, notification_type: str, status: str, expiration_year: int):
+def add_notification(vehicle_id: int, notification_type: str, status: str, expiration_year: int, retry_count: int = 0):
     """Adaugă o înregistrare de notificare în baza de date."""
     conn = get_connection()
     with conn:
         conn.execute(
             """
-            INSERT INTO notifications (vehicle_id, notification_type, sent_date, status, expiration_year)
-            VALUES (?, ?, ?, ?, ?)
-            """, (vehicle_id, notification_type, date.today(), status, expiration_year)
+            INSERT INTO notifications (vehicle_id, notification_type, sent_date, status, expiration_year, retry_count)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """, (vehicle_id, notification_type, date.today(), status, expiration_year, retry_count)
         )
 
 def get_notification_status_for_vehicle(vehicle_id: int, expiration_year: int) -> dict[str, str]:
@@ -192,6 +190,36 @@ def get_notification_status_for_vehicle(vehicle_id: int, expiration_year: int) -
     rows = cursor.fetchall()
     conn.close()
     return {row['notification_type']: row['status'] for row in rows}
+
+
+def get_notification(vehicle_id: int, notification_type: str, expiration_year: int) -> Optional[dict]:
+    """Returneaza o notificare specifica pentru un vehicul."""
+    conn = get_connection()
+    cursor = conn.execute(
+        """
+        SELECT * FROM notifications
+        WHERE vehicle_id = ? AND notification_type = ? AND expiration_year = ?
+        """, (vehicle_id, notification_type, expiration_year)
+    )
+    row = cursor.fetchone()
+    conn.close()
+    if row:
+        return dict(row)
+    return None
+
+
+def update_notification(notification_id: int, status: str, retry_count: int):
+    """Actualizează o notificare existentă."""
+    conn = get_connection()
+    with conn:
+        conn.execute(
+            """
+            UPDATE notifications
+            SET status = ?, sent_date = ?, retry_count = ?
+            WHERE id = ?
+            """, (status, date.today(), retry_count, notification_id)
+        )
+
 
 def delete_notifications_for_vehicle(vehicle_id: int):
     """Șterge toate notificările asociate unui vehicul."""

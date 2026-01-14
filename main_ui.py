@@ -8,7 +8,6 @@ dark_theme_qss = """
     QWidget {
         background-color: #2b2b2b;
         color: #f0f0f0;
-        font-family: "Segoe UI", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
         font-size: 10pt;
     }
     QMainWindow, QDialog {
